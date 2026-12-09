@@ -65,6 +65,11 @@ function initAddresses() {
     trigger?.classList.remove("is-placeholder", "is-invalid");
   };
 
+  const primaryIcon = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  `;
   const editIcon = `
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 20h9" />
@@ -138,6 +143,7 @@ function initAddresses() {
     const actions = document.createElement("div");
     actions.className = "address-card__actions";
     actions.innerHTML = `
+      <button class="address-card__action" type="button" data-address-primary aria-pressed="false" aria-label="ძირითადი მისამართი">${primaryIcon}</button>
       <button class="address-card__action" type="button" data-address-edit aria-label="რედაქტირება">${editIcon}</button>
       <button class="address-card__action" type="button" data-address-delete aria-label="წაშლა">${deleteIcon}</button>
     `;
@@ -205,9 +211,23 @@ function initAddresses() {
     });
   };
 
+  const setPrimaryAddress = (button) => {
+    const alreadyPrimary = button.getAttribute("aria-pressed") === "true";
+
+    list.querySelectorAll("[data-address-primary]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(!alreadyPrimary && item === button));
+    });
+  };
+
   list.addEventListener("click", (event) => {
+    const primaryButton = event.target.closest("[data-address-primary]");
     const editButton = event.target.closest("[data-address-edit]");
     const deleteButton = event.target.closest("[data-address-delete]");
+
+    if (primaryButton) {
+      setPrimaryAddress(primaryButton);
+      return;
+    }
 
     if (editButton) {
       const card = editButton.closest(".address-card");

@@ -193,6 +193,12 @@
 .address-card__action svg {
   display: block;
 }
+.address-card__action[aria-pressed=true] {
+  color: #f16e27;
+}
+.address-card__action[aria-pressed=true] svg {
+  fill: currentColor;
+}
 .address-card__action:hover, .address-card__action:focus-visible {
   opacity: 0.8;
   transform: scale(1.04);

@@ -1642,6 +1642,19 @@ body:has(.declaration-modal:not([hidden])) {
 .mt-30{
   margin-top: 30px;
 }
-.cancel-account-button{
- color: #e75656 !important;
+.cancel-account-button {
+  color: #e75656 !important;
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &:disabled:hover,
+  &:disabled:focus-visible,
+  &.disabled:hover,
+  &.disabled:focus-visible {
+    opacity: 0.3;
+  }
 }

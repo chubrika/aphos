@@ -4621,6 +4621,13 @@ body:has(.declaration-modal:not([hidden])) {
 .cancel-account-button {
   color: #e75656 !important;
 }
+.cancel-account-button:disabled, .cancel-account-button.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.cancel-account-button:disabled:hover, .cancel-account-button:disabled:focus-visible, .cancel-account-button.disabled:hover, .cancel-account-button.disabled:focus-visible {
+  opacity: 0.3;
+}
 
 .container {
   width: min(100% - 2rem, 1280px);

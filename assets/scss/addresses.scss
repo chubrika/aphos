@@ -161,6 +161,14 @@
     display: block;
   }
 
+  &[aria-pressed="true"] {
+    color: $color-orange;
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
   &:hover,
   &:focus-visible {
     opacity: 0.8;
