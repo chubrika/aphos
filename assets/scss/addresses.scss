@@ -157,15 +157,30 @@
     opacity $transition-base,
     transform $transition-base;
 
-  svg {
+  svg,
+  img {
     display: block;
+  }
+
+  .address-card__favorite {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .address-card__favorite--fill {
+    display: none;
   }
 
   &[aria-pressed="true"] {
     color: $color-orange;
 
-    svg {
-      fill: currentColor;
+    .address-card__favorite {
+      display: none;
+    }
+
+    .address-card__favorite--fill {
+      display: block;
     }
   }
 

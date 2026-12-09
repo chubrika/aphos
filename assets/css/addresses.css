@@ -190,14 +190,26 @@
   color: #27479a;
   transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
-.address-card__action svg {
+.address-card__action svg,
+.address-card__action img {
   display: block;
+}
+.address-card__action .address-card__favorite {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.address-card__action .address-card__favorite--fill {
+  display: none;
 }
 .address-card__action[aria-pressed=true] {
   color: #f16e27;
 }
-.address-card__action[aria-pressed=true] svg {
-  fill: currentColor;
+.address-card__action[aria-pressed=true] .address-card__favorite {
+  display: none;
+}
+.address-card__action[aria-pressed=true] .address-card__favorite--fill {
+  display: block;
 }
 .address-card__action:hover, .address-card__action:focus-visible {
   opacity: 0.8;
