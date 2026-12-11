@@ -18,6 +18,12 @@
   letter-spacing: 0.4px;
   color: #3c62c1;
 }
+@media (max-width: 768px) {
+  .tabs__title,
+  .dashboard-tabs__title {
+    margin: 0 0 0px;
+  }
+}
 .tabs__title.mt-20,
 .dashboard-tabs__title.mt-20 {
   margin: 20px 0 22px;
@@ -45,6 +51,12 @@
   letter-spacing: 2px;
   margin: 20px 0 22px;
   color: #000;
+}
+@media (max-width: 768px) {
+  .tabs__title-text--sm,
+  .dashboard-tabs__title-text--sm {
+    margin: 0 0 20px;
+  }
 }
 .tabs__header,
 .dashboard-tabs__header {
@@ -347,7 +359,6 @@ body:has(.tabs-picker-modal:not([hidden])) {
     gap: 12px;
     width: 100%;
     min-height: 52px;
-    margin-bottom: 16px;
     padding: 10px 16px;
     border: 1px solid #3c62c1;
     border-radius: 12px;

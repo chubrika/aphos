@@ -19,6 +19,9 @@
     line-height: 1.15;
     letter-spacing: 0.4px;
     color: #3c62c1;
+    @include mobile {
+      margin: 0 0 0px;
+    }
 
     &.mt-20 {
       margin: 20px 0 22px;
@@ -46,6 +49,9 @@
     letter-spacing: 2px;
     margin: 20px 0 22px;
     color: #000;
+    @include mobile {
+      margin: 0 0 20px;
+    }
   }
 
   &__header {
@@ -351,7 +357,6 @@ body:has(.tabs-picker-modal:not([hidden])) {
     gap: 12px;
     width: 100%;
     min-height: 52px;
-    margin-bottom: 16px;
     padding: 10px 16px;
     border: 1px solid $color-primary;
     border-radius: 12px;
